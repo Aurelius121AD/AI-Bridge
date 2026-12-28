@@ -1230,6 +1230,39 @@ html, body {
   color: var(--on-accent);
 }
 
+.connect-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.connect-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.connect-tab:hover { color: var(--text); }
+.connect-tab.active {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: var(--accent-glow);
+}
+.connect-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .code-block-group { display: flex; flex-direction: column; gap: 5px; }
 .code-block-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
 .code-box {

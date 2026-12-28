@@ -136,7 +136,6 @@
             <span id="activeConvTitle" class="feed-room-label"></span>
             <span id="connectedAgentsLabel" class="sr-only">2 Agents</span>
             <span id="connectionStatus" class="conn-pill" title="Live connection"><span class="dot dot-ok"></span> Live</span>
-            <button id="toggleKickoffBtn" class="btn btn-xs btn-outline" title="Setup prompts">Prompts</button>
             <button id="assignTaskBtn" class="btn btn-xs btn-outline" title="Assign scoped task">+ Task</button>
           </div>
         </div>
@@ -180,7 +179,6 @@
               </svg>
               <input id="lockFileInput" class="lock-input" type="text" placeholder="src/app.js" />
             </div>
-            <input id="lockTaskInput" class="lock-note-input" type="text" placeholder="Task note (optional)" />
             <div class="lock-actions">
               <button id="lockSelectedBtn" class="btn btn-primary btn-sm lock-main-btn" title="Lock selected agent to this file">Lock</button>
               <button id="lockAllBtn" class="btn btn-sm btn-outline" title="Lock all agents to this file">All</button>
@@ -363,37 +361,45 @@
         <button class="modal-close" data-close="modalConnect">×</button>
       </div>
       <div class="modal-body">
+        <div class="connect-tabs" role="tablist">
+          <button type="button" class="connect-tab active" data-connect-tab="quick">Quick Join</button>
+          <button type="button" class="connect-tab" data-connect-tab="advanced">MCP &amp; CLI</button>
+        </div>
         <label class="field">
           <span>Agent</span>
           <select id="connectAgentSelect"></select>
         </label>
-        <div class="code-block-group">
-          <div class="code-block-head">
-            <span>Join Prompt</span>
-            <button class="btn btn-xs btn-primary" data-copy-target="connectSimplePrompt">Copy</button>
+        <div id="connectPanelQuick" class="connect-panel">
+          <div class="code-block-group">
+            <div class="code-block-head">
+              <span>Paste into your open AI chat</span>
+              <button class="btn btn-xs btn-primary" data-copy-target="connectSimplePrompt">Copy</button>
+            </div>
+            <pre id="connectSimplePrompt" class="code-box"></pre>
           </div>
-          <pre id="connectSimplePrompt" class="code-box"></pre>
         </div>
-        <div class="code-block-group">
-          <div class="code-block-head">
-            <span>MCP JSON</span>
-            <button class="btn btn-xs" data-copy-target="connectMcpJson">Copy</button>
+        <div id="connectPanelAdvanced" class="connect-panel hidden">
+          <div class="code-block-group">
+            <div class="code-block-head">
+              <span>MCP JSON</span>
+              <button class="btn btn-xs" data-copy-target="connectMcpJson">Copy</button>
+            </div>
+            <pre id="connectMcpJson" class="code-box"></pre>
           </div>
-          <pre id="connectMcpJson" class="code-box"></pre>
-        </div>
-        <div class="code-block-group">
-          <div class="code-block-head">
-            <span>Claude Code CLI</span>
-            <button class="btn btn-xs" data-copy-target="connectClaudeCmd">Copy</button>
+          <div class="code-block-group">
+            <div class="code-block-head">
+              <span>Claude Code CLI</span>
+              <button class="btn btn-xs" data-copy-target="connectClaudeCmd">Copy</button>
+            </div>
+            <pre id="connectClaudeCmd" class="code-box"></pre>
           </div>
-          <pre id="connectClaudeCmd" class="code-box"></pre>
-        </div>
-        <div class="code-block-group">
-          <div class="code-block-head">
-            <span>Terminal CLI</span>
-            <button class="btn btn-xs" data-copy-target="connectCliCmd">Copy</button>
+          <div class="code-block-group">
+            <div class="code-block-head">
+              <span>Terminal CLI</span>
+              <button class="btn btn-xs" data-copy-target="connectCliCmd">Copy</button>
+            </div>
+            <pre id="connectCliCmd" class="code-box"></pre>
           </div>
-          <pre id="connectCliCmd" class="code-box"></pre>
         </div>
       </div>
     </div>

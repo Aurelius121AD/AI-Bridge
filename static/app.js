@@ -619,8 +619,18 @@ async function openConnectModal(agentName = null) {
     sel.appendChild(opt);
   }
   if (agentName) sel.value = agentName;
+  setConnectTab('quick');
   await loadConnectConfigFor(sel.value);
   $('modalConnect').classList.remove('hidden');
+}
+
+function setConnectTab(tab) {
+  const isQuick = tab !== 'advanced';
+  document.querySelectorAll('.connect-tab').forEach((btn) => {
+    btn.classList.toggle('active', (btn.dataset.connectTab === 'quick') === isQuick);
+  });
+  $('connectPanelQuick')?.classList.toggle('hidden', !isQuick);
+  $('connectPanelAdvanced')?.classList.toggle('hidden', isQuick);
 }
 
 async function loadConnectConfigFor(agentName) {
@@ -730,10 +740,17 @@ document.querySelectorAll('#newConvPresetRow .preset-pill').forEach((pill) => {
   };
 });
 
-$('toggleKickoffBtn').onclick = async () => {
-  const next = !Boolean(appState?.showKickoff);
-  await api('POST', '/api/conversations/kickoff', { visible: next });
-};
+document.querySelectorAll('.connect-tab').forEach((btn) => {
+  btn.onclick = () => setConnectTab(btn.dataset.connectTab);
+});
+
+const toggleKickoffBtn = $('toggleKickoffBtn');
+if (toggleKickoffBtn) {
+  toggleKickoffBtn.onclick = async () => {
+    const next = !Boolean(appState?.showKickoff);
+    await api('POST', '/api/conversations/kickoff', { visible: next });
+  };
+}
 
 $('newConvBtn').onclick = () => {
   $('newConvWorkspace').value = appState?.workspace || '';
@@ -834,27 +851,29 @@ $('fileAuditCard').onclick = async () => {
 $('lockSelectedBtn').onclick = async () => {
   const agent = getSelectedAgent();
   const filePath = $('lockFileInput').value.trim();
+  const noteEl = $('lockTaskInput');
   if (!agent || !filePath) return showToast('Enter a file path first');
   await api('POST', '/api/lock-file', {
     from: 'User',
     target: agent.id,
     filePath,
-    instructions: $('lockTaskInput').value.trim(),
+    instructions: noteEl ? noteEl.value.trim() : '',
   });
-  $('lockTaskInput').value = '';
+  if (noteEl) noteEl.value = '';
   showToast(`Locked ${agent.name} to single file`);
 };
 
 $('lockAllBtn').onclick = async () => {
   const filePath = $('lockFileInput').value.trim();
+  const noteEl = $('lockTaskInput');
   if (!filePath) return showToast('Enter a file path first');
   await api('POST', '/api/lock-file', {
     from: 'User',
     target: 'all',
     filePath,
-    instructions: $('lockTaskInput').value.trim(),
+    instructions: noteEl ? noteEl.value.trim() : '',
   });
-  $('lockTaskInput').value = '';
+  if (noteEl) noteEl.value = '';
   showToast('Locked ALL agents to single file');
 };
 
