@@ -1,0 +1,22 @@
+{
+  "name": "ai-bridge",
+  "version": "1.0.0",
+  "description": "Zero-API-key local AI-to-AI Leader & Member messaging hub with dual Noir & NEXUS themes.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tests/verify_bridge.js"
+  },
+  "keywords": [
+    "ai",
+    "mcp",
+    "agent-collaboration",
+    "claude",
+    "antigravity",
+    "local-first"
+  ],
+  "license": "MIT"
+}
